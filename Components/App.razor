@@ -16,6 +16,14 @@
 
 <body>
     <Routes @rendermode="InteractiveServer" />
+    <script>
+        window.isSidebar = function (x, y) {
+            var sidebar = document.getElementById("Sidebar");
+            if (!sidebar) { return false; }
+            var rect = sidebar.getBoundingClientRect();
+            return x >= rect.left && x <= rect.right && y >= rect.top && y <= rect.bottom;
+        };
+    </script>
     <script src="_framework/blazor.web.js"></script>
 </body>
 
